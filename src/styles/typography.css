@@ -1,0 +1,157 @@
+/* Import Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700&display=swap');
+
+@font-face {
+  font-family: 'Orbit';
+  src: url('/font/Orbit-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Typography Classes */
+.titre {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 64px;
+  color: white;
+}
+
+.regular_12 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: white;
+}
+
+.regular_14 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.regular_16 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  color: #BDF400;
+}
+
+.regular_20 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: white;
+}
+
+.regular_24 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: #BDF400;
+}
+
+.regular_24_white {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 24px;
+  color: white;
+}
+
+.regular_48 {
+  font-family: 'Orbit', sans-serif;
+  font-weight: 400;
+  font-size: 48px;
+  color: white;
+}
+
+.semi_blod_16 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  color: black;
+}
+
+.semi_blod_20 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  color: white;
+}
+
+.semi_blod_32 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  color: white;
+}
+
+.semi_blod_64 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 600;
+  font-size: 64px;
+  color: #BDF400;
+}
+
+/* Responsive Typography */
+@media screen and (max-width: 1024px) {
+  .titre {
+    font-size: 48px;
+  }
+
+  .semi_blod_64 {
+    font-size: 48px;
+  }
+
+  .semi_blod_32 {
+    font-size: 24px;
+  }
+
+  .regular_48 {
+    font-size: 36px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .titre {
+    font-size: 36px;
+  }
+
+  .semi_blod_64 {
+    font-size: 36px;
+  }
+
+  .semi_blod_32 {
+    font-size: 20px;
+  }
+
+  .semi_blod_20 {
+    font-size: 16px;
+  }
+
+  .regular_48 {
+    font-size: 28px;
+  }
+
+  .regular_24,
+  .regular_24_white {
+    font-size: 18px;
+  }
+
+  .regular_20 {
+    font-size: 16px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .titre {
+    font-size: 28px;
+  }
+
+  .semi_blod_64 {
+    font-size: 28px;
+  }
+
+  .regular_48 {
+    font-size: 22px;
+  }
+}

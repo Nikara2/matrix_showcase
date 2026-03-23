@@ -1,0 +1,14 @@
+.topMatrix {
+  margin-top: 205px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .topMatrix {
+    margin-top: 100px;
+    gap: 25px;
+  }
+}

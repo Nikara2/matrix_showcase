@@ -1,0 +1,16 @@
+.app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.main-content {
+  margin-left: 5.76%;
+  margin-right: 5.76%;
+}
+
+@media screen and (max-width: 768px) {
+  .main-content {
+    margin-left: 4%;
+    margin-right: 4%;
+  }
+}

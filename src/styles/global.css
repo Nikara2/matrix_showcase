@@ -1,0 +1,26 @@
+/* Global Reset and Base Styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #2D2C31;
+  overflow-x: clip;
+  width: 100%;
+}
+
+p {
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}

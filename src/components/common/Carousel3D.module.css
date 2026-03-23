@@ -1,0 +1,213 @@
+.carouselContainer {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+.carouselWrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1600px;
+  perspective-origin: center center;
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.carouselItem {
+  position: absolute;
+  width: 420px;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  will-change: transform, opacity;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.carouselItem.active {
+  cursor: default;
+}
+
+/* Navigation Buttons */
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border: 2px solid rgba(189, 244, 0, 0.5);
+  background: rgba(189, 244, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 50%;
+  color: #BDF400;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.navButton:hover {
+  background: rgba(189, 244, 0, 0.2);
+  border-color: #BDF400;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 20px rgba(189, 244, 0, 0.4);
+}
+
+.navButton:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+.prevButton {
+  left: 20px;
+}
+
+.nextButton {
+  right: 20px;
+}
+
+/* Indicators */
+.indicators {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid rgba(189, 244, 0, 0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 0;
+}
+
+.indicator:hover {
+  border-color: #BDF400;
+  background: rgba(189, 244, 0, 0.3);
+}
+
+.activeIndicator {
+  background: #BDF400;
+  border-color: #BDF400;
+  box-shadow: 0 0 10px rgba(189, 244, 0, 0.6);
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+  .carouselContainer {
+    height: 400px;
+  }
+
+  .carousel {
+    height: 300px;
+  }
+
+  .carouselItem {
+    width: 300px;
+  }
+
+  .navButton {
+    width: 45px;
+    height: 45px;
+  }
+
+  .prevButton {
+    left: 10px;
+  }
+
+  .nextButton {
+    right: 10px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .carouselContainer {
+    height: 350px;
+  }
+
+  .carousel {
+    height: 260px;
+  }
+
+  .carouselItem {
+    width: 260px;
+  }
+
+  .navButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navButton svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .carouselContainer {
+    height: 300px;
+    padding: 20px 0;
+  }
+
+  .carousel {
+    height: 220px;
+  }
+
+  .carouselItem {
+    width: 220px;
+  }
+
+  .navButton {
+    width: 35px;
+    height: 35px;
+  }
+
+  .prevButton {
+    left: 5px;
+  }
+
+  .nextButton {
+    right: 5px;
+  }
+
+  .indicators {
+    bottom: -10px;
+  }
+
+  .indicator {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .carouselItem {
+    transition: opacity 0.3s ease;
+  }
+}

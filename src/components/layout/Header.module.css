@@ -1,0 +1,243 @@
+.header {
+  margin-left: 5.76%;
+  margin-right: 5.76%;
+  margin-top: 33px;
+}
+
+.logo {
+  float: left;
+  width: 163.96px;
+  height: 75px;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.links {
+  display: flex;
+  justify-content: flex-end;
+  gap: 80px;
+  align-items: center;
+  height: 105px;
+  position: relative;
+  z-index: 2;
+}
+
+.links a {
+  text-decoration: none;
+  color: white;
+}
+
+.links a:hover {
+  color: #BDF400;
+}
+
+.links img {
+  width: 109px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.union {
+  display: flex;
+  gap: 5px;
+}
+
+.joinHub {
+  transition: 0.25s ease-out;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 116px;
+  height: 32px;
+  background-color: #BDF400;
+  border-radius: 4px;
+}
+
+.joinHub:hover {
+  border-radius: 16px;
+  background-color: #a7d100c0;
+}
+
+.joinHub a {
+  color: #2D2C31;
+}
+
+.joinHub a:hover {
+  color: #323135;
+}
+
+/* Hamburger Menu */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  cursor: pointer;
+  z-index: 1001;
+  position: absolute;
+  right: 5.76%;
+  top: 50px;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+.closeBtn {
+  display: none;
+}
+
+.menuOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+}
+
+.menuOverlay.active {
+  display: block;
+}
+
+/* Underline animation */
+:global(.underline-long) {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  color: #BDF400;
+}
+
+:global(.underline-long)::after {
+  content: "";
+  position: absolute;
+  left: 0px;
+  right: -6px;
+  bottom: -3px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+
+:global(.underline-long):hover::after {
+  transform: scaleX(1);
+}
+
+/* Responsive */
+@media screen and (max-width: 1280px) {
+  .logo {
+    width: 100px;
+    height: 30px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .links {
+    gap: 40px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .header {
+    margin-left: 4%;
+    margin-right: 4%;
+    margin-top: 20px;
+  }
+
+  .logo {
+    width: 120px;
+    height: 65px;
+  }
+
+  .hamburger {
+    display: flex;
+    position: fixed;
+    right: 4%;
+    top: 30px;
+  }
+
+  .hamburger.active {
+    display: none;
+  }
+
+  .links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 70%;
+    height: 100vh;
+    background-color: #2D2C31;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    transition: right 0.3s ease;
+    z-index: 1000;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .links.active {
+    right: 0;
+  }
+
+  .links .union {
+    display: none;
+  }
+
+  .links a {
+    font-size: 18px;
+  }
+
+  .closeBtn {
+    display: block;
+    position: absolute;
+    top: 30px;
+    right: 20px;
+    font-size: 30px;
+    color: white;
+    cursor: pointer;
+    z-index: 1002;
+  }
+
+  .closeBtn:hover {
+    color: #BDF400;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .logo {
+    width: 100px;
+    height: 55px;
+  }
+}

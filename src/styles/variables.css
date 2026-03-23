@@ -1,0 +1,14 @@
+:root {
+  /* Colors */
+  --color-bg: #2D2C31;
+  --color-primary: #BDF400;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  /* Spacing */
+  --spacing-section: 5.76%;
+
+  /* Transitions */
+  --transition-fast: 0.25s ease-out;
+  --transition-medium: 0.3s ease;
+}

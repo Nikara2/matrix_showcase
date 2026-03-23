@@ -1,0 +1,234 @@
+.coreUnit {
+  margin-top: 450px;
+}
+
+.header {
+  display: flex;
+  justify-content: flex-end;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.header .left {
+  display: flex;
+  flex-direction: row;
+}
+
+.header img {
+  display: flex;
+  width: 84px;
+  height: 98px;
+  bottom: 100px;
+}
+
+.header p {
+  margin: 0;
+  align-self: flex-end;
+  padding: 0;
+  bottom: 0;
+}
+
+.rec {
+  width: 149px;
+  height: 19px;
+  background-color: #BDF400;
+  align-self: flex-end;
+}
+
+/* Modern Bento Grid Layout */
+.members {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  animation: gridFadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+/* Grid container with masonry effect */
+@supports (grid-template-rows: masonry) {
+  .members {
+    grid-template-rows: masonry;
+  }
+}
+
+@keyframes gridFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Advanced card animations */
+.members > * {
+  animation: cardReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95) rotateX(-10deg);
+    filter: blur(3px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.01) rotateX(2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Stagger animation with varying patterns */
+.members > *:nth-child(1) { animation-delay: 0s; }
+.members > *:nth-child(2) { animation-delay: 0.1s; }
+.members > *:nth-child(3) { animation-delay: 0.15s; }
+.members > *:nth-child(4) { animation-delay: 0.05s; }
+.members > *:nth-child(5) { animation-delay: 0.2s; }
+.members > *:nth-child(6) { animation-delay: 0.25s; }
+.members > *:nth-child(7) { animation-delay: 0.3s; }
+.members > *:nth-child(8) { animation-delay: 0.35s; }
+.members > *:nth-child(9) { animation-delay: 0.4s; }
+.members > *:nth-child(10) { animation-delay: 0.45s; }
+
+/* Featured cards (first, middle, last) - Larger size */
+.members > *:nth-child(1),
+.members > *:nth-child(4),
+.members > *:nth-child(7) {
+  grid-column: span 1;
+  transform-origin: center center;
+}
+
+/* Add floating effect on some cards */
+.members > *:nth-child(2),
+.members > *:nth-child(5),
+.members > *:nth-child(8) {
+  animation: cardRevealFloat 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardRevealFloat {
+  0% {
+    opacity: 0;
+    transform: translateX(-30px) translateY(40px) scale(0.92) rotateY(-8deg);
+    filter: blur(3px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(5px) translateY(-5px) scale(1.01) rotateY(2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Alternating cards with different entry animations */
+.members > *:nth-child(3),
+.members > *:nth-child(6),
+.members > *:nth-child(9) {
+  animation: cardRevealSlide 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes cardRevealSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) translateY(40px) scale(0.92) rotateY(8deg);
+    filter: blur(3px);
+  }
+  70% {
+    opacity: 1;
+    transform: translateX(-5px) translateY(-5px) scale(1.01) rotateY(-2deg);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) translateY(0) scale(1) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Add hover effect for neighboring cards */
+.members:has(> *:hover) > *:not(:hover) {
+  filter: brightness(0.7);
+  transform: scale(0.98);
+  transition: all 0.3s ease;
+}
+
+/* Responsive - 3 columns on large screens */
+@media screen and (min-width: 1280px) {
+  .members {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .coreUnit {
+    margin-top: 300px;
+  }
+
+  .members {
+    gap: 32px;
+    margin-top: 100px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Reset featured cards on tablet */
+  .members > *:nth-child(1),
+  .members > *:nth-child(4),
+  .members > *:nth-child(7) {
+    grid-column: span 1;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .coreUnit {
+    margin-top: 80px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .header img {
+    width: 60px;
+    height: 70px;
+  }
+
+  .rec {
+    width: 100px;
+    height: 12px;
+  }
+
+  .members {
+    margin-top: 60px;
+    gap: 24px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  /* Disable hover dimming on mobile */
+  .members:has(> *:hover) > *:not(:hover) {
+    filter: none;
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .members {
+    gap: 20px;
+  }
+}

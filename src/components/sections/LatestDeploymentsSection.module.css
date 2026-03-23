@@ -1,0 +1,39 @@
+.latestWork {
+  margin-top: 383px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.deployment {
+  display: flex;
+  flex-direction: row;
+  gap: 48px;
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.rec {
+  width: 149px;
+  height: 19px;
+  background-color: #BDF400;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+  .latestWork {
+    margin-top: 150px;
+    gap: 30px;
+  }
+
+  .deployment {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .rec {
+    width: 100px;
+    height: 12px;
+  }
+}
